@@ -70,15 +70,15 @@ const source = `Antes\n\n\`\`\`python\n${code}\n\`\`\`\n\nMedio\n\n- item\n\n  \
 for (const style of ['rail', 'panel', 'simple']) {
   const view = await open(source, style);
   assert.ok(view.tui.previousScreen.every(line => visibleWidth(line) <= 60), `${style}: bounded width`);
-  assert.equal(view.rows().join('\n').includes('copiar'), style !== 'simple', `${style}: action label`);
+  assert.equal(view.rows().join('\n').includes('copy'), style !== 'simple', `${style}: action label`);
   // Located first: Pi's own "Copied!" notice briefly covers the top right corner.
-  const label = style === 'simple' ? undefined : view.find('copiar');
+  const label = style === 'simple' ? undefined : view.find('copy');
   painted = await view.drag({ x: 0, y: view.find('Antes').y }, { x: 59, y: view.find('Medio').y });
   // Undecorated lines keep Pi's own one-column margin.
   const margin = style === 'simple' ? ' ' : '';
   const body = code.split('\n').map(line => line && margin + line).join('\n');
   assert.equal(view.copied.pop(), ` Antes\n\n${body}\n\n Medio`, `${style}: only content is copied`);
-  assert.ok(!/[▎╭╮╰╯]|copiar/.test(painted.join('')), `${style}: only content is highlighted`);
+  assert.ok(!/[▎╭╮╰╯]|copy/.test(painted.join('')), `${style}: only content is highlighted`);
   const targets = [['def f()', code], ['echo hi', other], ['echo lista', 'echo lista'], ['en cita', 'en cita']];
   for (const [text, expected] of targets) {
     await view.click(view.find(text));

@@ -6,7 +6,13 @@ Elegant Markdown styling for Pi in your terminal—no browser required. Make cod
 
 ## Example of pi-markdown
 
-![Example of pi-markdown](assets/example.png)
+### Panel style (default)
+
+![Panel style](assets/example-panel.png)
+
+### Simple style
+
+![Simple style](assets/example.png)
 
 ## 🚀 Install via repo
 

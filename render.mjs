@@ -29,10 +29,10 @@ export function renderCodePanel(token, width, theme, uiTheme, helpers, nextType,
   };
   const result = [];
   if (style === 'panel') {
-    const { label, action } = header(` ${language} `, ' copiar ', width - 5);
+    const { label, action } = header(` ${language} `, ' copy ', width - 5);
     result.push(background(border('╭─' + label + '─'.repeat(width - 4 - visibleWidth(label) - visibleWidth(action)) + action + '─╮')));
   } else if (style === 'rail') {
-    const { label, action } = header(language, 'copiar ', width - 3);
+    const { label, action } = header(language, 'copy ', width - 3);
     result.push(background(border('▎ ' + label + ' '.repeat(width - 2 - visibleWidth(label) - visibleWidth(action)) + action)));
   }
   for (const line of codeLines) {
