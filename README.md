@@ -14,7 +14,13 @@ Elegant Markdown styling for Pi in your terminal—no browser required. Make cod
 
 ![Simple style](assets/example.png)
 
-## 🚀 Install via repo
+## 🚀 Install
+
+```bash
+pi install npm:pi-markdown
+```
+
+Or install directly from the repository:
 
 ```bash
 pi install https://github.com/sul3chu/pi-markdown
@@ -30,7 +36,7 @@ cd pi-markdown
 pi install .
 ```
 
-Keep the cloned folder in place: Pi loads the local package from there. Restart Pi after installing.
+Run `pi install .` inside the cloned folder: `.` means the current folder. Keep that folder in place, because Pi loads the package from there. Restart Pi after installing.
 
 ## 🎨 Usage
 

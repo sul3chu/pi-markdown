@@ -22,11 +22,12 @@
   "pi": {
     "extensions": [
       "./index.ts"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/sul3chu/pi-markdown/main/assets/pi-markdown.png"
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "1.12.x",
-    "@earendil-works/pi-tui": "1.12.x"
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
   },
   "repository": {
     "type": "git",
