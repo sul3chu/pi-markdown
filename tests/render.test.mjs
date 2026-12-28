@@ -30,8 +30,11 @@ const loaded = await loadExtensions([path.join(root, 'index.ts')], root);
 assert.deepEqual(loaded.errors, []);
 assert.equal(loaded.extensions.length, 1);
 const extension = loaded.extensions[0];
-const state = Markdown.prototype[Symbol.for('pi-markdown.adapter.v1')];
+const state = Markdown.prototype[Symbol.for('pi-markdown.adapter.v2')];
 assert.ok(state);
+assert.equal(state.style, 'panel', 'panel is the default');
+state.style = 'simple';
+state.epoch++;
 state.getTheme = () => ({
   bg: (_name, text) => '\x1b[48;5;235m' + text + '\x1b[49m',
   fg: (name, text) => ({syntaxFunction: '\x1b[36m', syntaxKeyword: '\x1b[35m', syntaxString: '\x1b[32m'}[name] || '\x1b[90m') + text + '\x1b[39m'
@@ -88,9 +91,12 @@ for (const style of ['panel', 'rail', 'simple']) {
     }
   }
 }
-await styleCommand.handler('', {...context, ui: {...context.ui, select: async () => 'panel — test'}});
+let menu;
+await styleCommand.handler('', {...context, ui: {...context.ui, select: async (_title, options) => { menu = options; return options[1]; }}});
+assert.deepEqual(menu.map(option => option.startsWith('✓ ')), [true, false, false], 'menu checks the current style');
 assert.equal(state.style, 'panel', 'menu selects style');
-await styleCommand.handler('', {...context, ui: {...context.ui, select: async () => undefined}});
+await styleCommand.handler('', {...context, ui: {...context.ui, select: async (_title, options) => { menu = options; }}});
+assert.deepEqual(menu.map(option => option.startsWith('✓ ')), [false, true, false], 'check follows the selection');
 assert.equal(state.style, 'panel', 'cancel preserves style');
 await styleCommand.handler('invalid', context);
 assert.equal(state.style, 'panel');

@@ -13,6 +13,7 @@
   "files": [
     "index.ts",
     "render.mjs",
+    "interaction.mjs",
     "README.md",
     "LICENSE",
     "tests/",
@@ -24,8 +25,8 @@
     ]
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": "1.4.x",
-    "@earendil-works/pi-tui": "1.4.x"
+    "@earendil-works/pi-coding-agent": "1.12.x",
+    "@earendil-works/pi-tui": "1.12.x"
   },
   "repository": {
     "type": "git",
@@ -36,6 +37,6 @@
     "url": "https://github.com/sul3chu/pi-markdown/issues"
   },
   "scripts": {
-    "test": "node tests/render.test.mjs"
+    "test": "node tests/render.test.mjs && node tests/interaction.test.mjs"
   }
 }

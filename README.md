@@ -34,17 +34,26 @@ Keep the cloned folder in place: Pi loads the local package from there. Restart 
 /pi-md-style
 ```
 
-Choose a style from the picker, or select one directly:
+Choose a style from the picker, where ✓ marks the current one, or select one directly:
 
 | Command | Style |
 | --- | --- |
-| `/pi-md-style simple` | Background and syntax colours, without borders. Best for copying. |
-| `/pi-md-style panel` | A full frame with a language label. |
-| `/pi-md-style rail` | A subtle vertical accent beside the code. |
+| `/pi-md-style simple` | Background and syntax colours, without borders. |
+| `/pi-md-style panel` | A full frame with a language label. Default. |
+| `/pi-md-style rail` | A subtle vertical accent beside the code, with a language label. |
 
 Try `/markdown-style demo` to see an example. Bash snippets highlight commands, options and values in separate colours.
 
-Settings last for the session. Pi starts with `simple`. Borders in `panel` and `rail` may be included when selecting text; use `simple` for easier copying.
+Settings last for the session. Pi starts with `panel`.
+
+## 📋 Copying
+
+In fullscreen mode, Pi's default:
+
+- **Select text:** bars, frames and labels are neither highlighted nor copied, in code blocks and quotes.
+- **Click a code block:** copies its original source, without line wrapping. Dragging still selects text.
+
+In regular mode (`tuiMode: "regular"`) the terminal owns the mouse, so neither feature is available. Use `simple` there to avoid copying borders.
 
 ## 🤝 How to contribute
 
@@ -73,7 +82,7 @@ Bug reports and ideas are welcome through GitHub Issues! 🐛
 
 ## ⚙️ Compatibility
 
-Tested with Pi **1.4.0**. This extension currently customizes an internal renderer API, so compatibility should be checked after Pi updates. It styles code blocks; the rest of Markdown uses Pi's existing renderer.
+Tested with Pi **1.12.0**. This extension currently customizes internal rendering and selection APIs, so compatibility should be checked after Pi updates. It styles code blocks, quotes and small headings; the rest of Markdown uses Pi's existing renderer.
 
 ## 📜 License
 

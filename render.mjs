@@ -1,11 +1,13 @@
 import { highlightShell } from './shell.mjs';
-/** Presentation only. Simple adds no decorative characters to code lines. */
-export function renderCodePanel(token, width, theme, uiTheme, helpers, nextType, style = 'simple') {
+import { decor, frame, markCode } from './interaction.mjs';
+/** Presentation only. Decoration is marked so that selections skip it. */
+export function renderCodePanel(token, width, theme, uiTheme, helpers, nextType, style = 'panel') {
   const { visibleWidth, wrapTextWithAnsi, truncateToWidth } = helpers;
   if (width < 1) return null;
   if (width < 8) style = 'simple';
   const inner = width - (style === 'panel' ? 4 : style === 'rail' ? 2 : 0);
-  const edge = text => theme.codeBlockBorder(text);
+  const edge = text => decor(theme.codeBlockBorder(text));
+  const border = text => frame(theme.codeBlockBorder(text));
   const language = String(token.lang || 'code').replace(/[\x00-\x1f\x7f-\x9f]/g, '').split(/\s+/)[0] || 'code';
   const background = text => {
     if (!uiTheme) return text;
@@ -20,20 +22,29 @@ export function renderCodePanel(token, width, theme, uiTheme, helpers, nextType,
     : token.text.split('\n').map(line => theme.codeBlock(line));
   const shell = /^(bash|sh|shell|zsh|shellscript)$/i.test(token.lang || '');
   const codeLines = shell ? highlightShell(token.text, uiTheme, fallback) : fallback();
+  // The action only fits next to the label when the panel is wide enough.
+  const header = (name, action, room) => {
+    const label = truncateToWidth(name, room, '');
+    return { label, action: visibleWidth(label) + visibleWidth(action) <= room ? action : '' };
+  };
   const result = [];
   if (style === 'panel') {
-    const label = truncateToWidth(` ${language} `, width - 4, '');
-    result.push(background(edge('╭─' + label + '─'.repeat(Math.max(0, width - 3 - visibleWidth(label))) + '╮')));
+    const { label, action } = header(` ${language} `, ' copiar ', width - 5);
+    result.push(background(border('╭─' + label + '─'.repeat(width - 4 - visibleWidth(label) - visibleWidth(action)) + action + '─╮')));
+  } else if (style === 'rail') {
+    const { label, action } = header(language, 'copiar ', width - 3);
+    result.push(background(border('▎ ' + label + ' '.repeat(width - 2 - visibleWidth(label) - visibleWidth(action)) + action)));
   }
   for (const line of codeLines) {
     for (const wrapped of wrapTextWithAnsi(line, inner)) {
       const padding = ' '.repeat(Math.max(0, inner - visibleWidth(wrapped)));
-      if (style === 'panel') result.push(background(edge('│') + ' ' + wrapped + padding + ' ' + edge('│')));
-      else if (style === 'rail') result.push(background(edge('▎') + ' ' + wrapped + padding));
+      if (style === 'panel') result.push(background(edge('│ ') + wrapped + padding + edge(' │')));
+      else if (style === 'rail') result.push(background(edge('▎ ') + wrapped + padding));
       else result.push(background(wrapped + padding));
     }
   }
-  if (style === 'panel') result.push(background(edge('╰' + '─'.repeat(width - 2) + '╯')));
+  if (style === 'panel') result.push(background(border('╰' + '─'.repeat(width - 2) + '╯')));
+  markCode(result);
   if (nextType && nextType !== 'space') result.push('');
   return result;
 }
