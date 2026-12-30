@@ -84,7 +84,12 @@ export default function (pi: ExtensionAPI) {
       pi.on('session_start', (_event, ctx) => ctx.ui.notify('Pi Markdown: this Pi version does not support clean selection or click to copy.', 'warning'));
     }
   }
-  pi.on('session_start', (_event, ctx) => { state.getTheme = () => ctx.ui.theme; state.epoch++; });
+  pi.on('session_start', (_event, ctx) => {
+    // Pi still renders while replacing a session, when ctx is stale. Keep ui and read its theme on each render.
+    const ui = ctx.ui;
+    state.getTheme = () => ui.theme;
+    state.epoch++;
+  });
   pi.registerCommand('pi-md', {
     description: 'Activa o desactiva el estilo Markdown: on | off',
     handler: async (args, ctx) => {

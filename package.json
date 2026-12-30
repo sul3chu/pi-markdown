@@ -1,6 +1,6 @@
 {
   "name": "pi-markdown",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Beautiful Markdown for Pi: clean code panels, syntax colors, and click-to-copy.",
   "type": "module",
   "license": "GPL-3.0-only",
@@ -38,6 +38,6 @@
     "url": "https://github.com/sul3chu/pi-markdown/issues"
   },
   "scripts": {
-    "test": "node tests/render.test.mjs && node tests/interaction.test.mjs"
+    "test": "node tests/render.test.mjs && node tests/interaction.test.mjs && node tests/session.test.mjs"
   }
 }
